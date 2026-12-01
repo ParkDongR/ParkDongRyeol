@@ -4,7 +4,7 @@
 
 ## 웹사이트
 
-https://ParkDongR.github.io/kess-website/
+https://ParkDongR.github.io/ParkDongRyeol/
 
 GitHub Pages에서 `main` 브랜치의 `/ (root)`를 게시하도록 설정합니다. 별도 설치와 빌드가 필요 없습니다.
 
