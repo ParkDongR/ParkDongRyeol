@@ -46,13 +46,55 @@
       for(const el of below){el.classList.add('reveal');el.style.transitionDelay=`${[...el.parentNode.children].indexOf(el)%4*70}ms`;revealer.observe(el);}
     }
     const host=$('#hero-figure');
-    if(host) import('./vendor/hairline.js').then(({relay})=>{
-      if(!host.isConnected)return;
-      const figure=relay(host,{play:true,intensity:.75,theme:'dark',label:'허브에서 네 갈래로 이어지는 전력 계통 같은 선 그림. 마우스를 올리면 그 지점까지 경로가 차례로 켜집니다.'});
-      heroFigure=figure;
-      // Autoplay stays under 5 seconds, then rests until the pointer arrives.
-      setTimeout(()=>{if(heroFigure===figure)figure.update({play:false});},5000);
-    }).catch(()=>{});
+    if(host)heroFigure=plugFigure(host);
+  }
+  // Hero figure: a plug on a hanging cord that docks into a socket and lights the bulb.
+  // The cord is a short verlet rope, so it sags and swings; the loop only runs while the figure is on screen.
+  function plugFigure(host){
+
+    host.innerHTML=`<svg viewBox="0 0 500 400" role="img" aria-label="전선이 달린 플러그를 콘센트에 꽂으면 전구에 불이 들어오는 선 그림. 마우스를 움직이면 플러그가 따라 움직입니다."><g class="pf-rays"><path d="M120 28v-16M62 52 50 40M178 52l12-12M44 104H28M196 104h16M66 152l-12 10M174 152l12 10"/></g><circle class="pf-glow" cx="120" cy="100" r="62"/><path class="pf-glass" d="M120 52a46 46 0 0 0-26 84c6 5 8 10 8 16h36c0-6 2-11 8-16a46 46 0 0 0-26-84z"/><path class="pf-fil" d="M108 150v-30l6-12 6 12 6-12 6 12v30"/><path class="pf-line" d="M102 156h36M104 166h32M110 176h20"/><path class="pf-floor" d="M20 384H480"/><path class="pf-cord"/><rect class="pf-part" x="392" y="140" width="76" height="120" rx="16"/><rect class="pf-part" x="380" y="160" width="12" height="80" rx="4"/><circle class="pf-hole" cx="430" cy="186" r="5"/><circle class="pf-hole" cx="430" cy="214" r="5"/><circle class="pf-led" cx="430" cy="244" r="3.5"/><g class="pf-plug"><path class="pf-pins" d="M28 -11h18M28 11h18"/><rect class="pf-part" x="-6" y="-24" width="36" height="48" rx="9"/><path class="pf-mark" d="M4 -10v20"/></g></svg>`;
+    const svg=host.firstChild,cord=$('.pf-cord',svg),plugEl=$('.pf-plug',svg);
+    const anchor={x:120,y:178},target={x:338,y:200},FLOOR=380,N=22,SEG=17;
+    const pts=Array.from({length:N},(_,i)=>({x:anchor.x+i*6,y:anchor.y+i*9,px:anchor.x+i*6,py:anchor.y+i*9}));
+    let goal={x:190,y:340},plug={x:190,y:340,a:-18},frame=0,visible=false,timer=0;
+    function step(){
+      plug.x+=(goal.x-plug.x)*.14;plug.y+=(goal.y-plug.y)*.14;
+      const docked=Math.hypot(target.x-plug.x,target.y-plug.y)<6;
+      if(docked){plug.x=target.x;plug.y=target.y;}
+      const tilt=docked?0:Math.max(-35,Math.min(35,(goal.x-plug.x)*-.25-(plug.y>300?12:0)));
+      plug.a+=(tilt-plug.a)*.15;
+      svg.classList.toggle('is-on',docked);
+      for(let i=1;i<N;i++){const p=pts[i],vx=(p.x-p.px)*.985,vy=(p.y-p.py)*.985;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+.55;}
+      const rad=plug.a*Math.PI/180,end={x:plug.x-6*Math.cos(rad),y:plug.y-6*Math.sin(rad)};
+      for(let k=0;k<14;k++){
+        pts[0].x=anchor.x;pts[0].y=anchor.y;pts[N-1].x=end.x;pts[N-1].y=end.y;
+        for(let i=0;i<N-1;i++){
+          const a=pts[i],b=pts[i+1],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+          if(len<=SEG)continue;
+          const fa=i===0?0:1,fb=i+1===N-1?0:1,f=(len-SEG)/len/(fa+fb||1);
+          a.x+=dx*f*fa;a.y+=dy*f*fa;b.x-=dx*f*fb;b.y-=dy*f*fb;
+        }
+        for(const p of pts)if(p.y>FLOOR){p.y=FLOOR;p.px=p.x-(p.x-p.px)*.6;}
+      }
+      let d=`M${pts[0].x} ${pts[0].y}`;
+      for(let i=1;i<N-1;i++)d+=`Q${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${((pts[i].x+pts[i+1].x)/2).toFixed(1)} ${((pts[i].y+pts[i+1].y)/2).toFixed(1)}`;
+      cord.setAttribute('d',d);
+      plugEl.setAttribute('transform',`translate(${plug.x.toFixed(1)} ${plug.y.toFixed(1)}) rotate(${plug.a.toFixed(1)})`);
+    }
+    const loop=()=>{step();frame=visible?requestAnimationFrame(loop):0;};
+    if(calm.matches){goal={...target};plug={...target,a:0};for(let i=0;i<400;i++)step();return {destroy(){}};}
+    for(let i=0;i<120;i++)step();
+    timer=setTimeout(()=>{goal={...target};},700);
+    const seen=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!frame)loop();});
+    seen.observe(host);
+    host.addEventListener('pointermove',ev=>{
+      const r=svg.getBoundingClientRect();
+      let x=Math.max(170,Math.min(target.x,(ev.clientX-r.left)/r.width*500)),y=Math.max(60,Math.min(360,(ev.clientY-r.top)/r.height*400));
+      if(Math.hypot(target.x-x,target.y-y)<40){x=target.x;y=target.y;}
+      goal={x,y};
+    });
+    host.addEventListener('pointerleave',()=>{goal={...target};});
+    return {destroy(){visible=false;cancelAnimationFrame(frame);clearTimeout(timer);seen.disconnect();}};
   }
   function notFound(){return `<div class="container not-found"><h1>404</h1><p>요청하신 페이지를 찾을 수 없습니다.</p>${button('홈으로 돌아가기','#/')}</div>`;}
   function closeMenu(){document.body.classList.remove('menu-open');$('#mobile-nav').hidden=true;$('.menu-toggle').setAttribute('aria-expanded','false');$('.menu-toggle').setAttribute('aria-label','메뉴 열기');}

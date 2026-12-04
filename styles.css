@@ -23,10 +23,23 @@
 .brand img,.footer-brand img{width:220px;height:auto}
 @media(max-width:760px){.brand img{width:190px}}
 @media(max-width:420px){.brand img{width:172px}}
-/* Motion: below-the-fold reveal, hairline hero figure, hover and press feedback (same set as the Modeun site). */
+/* Motion: below-the-fold reveal, plug-and-bulb hero figure, hover and press feedback (same set as the Modeun site). */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 .reveal.is-visible{opacity:1;transform:none}
-.hero-figure{position:absolute;right:max(48px,calc((100vw - 1280px)/2));top:50%;transform:translateY(-58%);width:min(32vw,460px);--hairline-plate:#0f2b28cc;--hairline-hi:var(--lime);--hairline-edge:#a9cdb5;--hairline-mid:#5d8a73;--hairline-lo:#2a5045}
+.hero-figure{position:absolute;right:max(48px,calc((100vw - 1280px)/2));top:50%;transform:translateY(-58%);width:min(32vw,460px);touch-action:none}
+.hero-figure svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-figure svg *{fill:none;stroke:#a9cdb5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hero-figure .pf-glass,.hero-figure .pf-part{fill:#0f2b28e6}
+.hero-figure .pf-fil,.hero-figure .pf-hole,.hero-figure .pf-mark{stroke:#5d8a73}
+.hero-figure .pf-pins{stroke-width:5}
+.hero-figure .pf-floor{stroke:#ffffff40;stroke-width:2;stroke-dasharray:2 8}
+.hero-figure .pf-led{stroke:none;fill:#2a5045}
+.hero-figure .pf-glow{stroke:none;fill:var(--lime);opacity:0}
+.hero-figure .pf-rays{opacity:0}.hero-figure .pf-rays path{stroke:var(--lime)}
+.hero-figure .pf-rays,.hero-figure .pf-glow{transition:opacity .35s}
+.hero-figure .is-on .pf-rays{opacity:1}.hero-figure .is-on .pf-glow{opacity:.16}
+.hero-figure .is-on .pf-glass{fill:#c6f58233;stroke:var(--lime)}
+.hero-figure .is-on .pf-fil{stroke:var(--lime)}.hero-figure .is-on .pf-led{fill:var(--lime)}
 .hero h1,.hero-description{max-width:min(900px,58vw)}
 .button{transition:background-color .2s,border-color .2s,transform .12s ease-out}
 .button:active{transform:scale(.96)}
