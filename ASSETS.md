@@ -4,6 +4,9 @@
 
 | 파일 | 사진·작가 | 원본 |
 | --- | --- | --- |
+| hero-panel.jpg | Toolmash Expo — 멀티미터로 전기 패널을 테스트하는 전기 기술자 | https://unsplash.com/photos/PkHf7BUWbtk |
+| hero-lighting.jpg | H&CO — 흰 사다리 위의 남자 | https://unsplash.com/photos/3coKbdfnAFg |
+| hero-renovation.jpg | Brett Jordan — 붉은 벽으로 리모델링 중인 방 | https://unsplash.com/photos/g9HoBPzFftU |
 | solar-hero.jpg | American Public Power Association — Solar panel under blue sky | https://unsplash.com/photos/XGAZzyLzn18 |
 | power-grid.jpg | Lidong — A group of power lines in the middle of a field | https://unsplash.com/photos/mYM5DkdXFbE |
 | wind-energy.jpg | Taha Sas — A wind farm with several windmills in the distance | https://unsplash.com/photos/CVRfU0ShZeo |

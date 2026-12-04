@@ -14,9 +14,9 @@ window.SITE = {
   industry: '기타 엔지니어링 서비스업 · 전기설비 건설업',
   hours: '평일 09:00–18:00 · 주말 및 공휴일 휴무',
   hero: [
-    { image:'solar-hero.jpg', kicker:'ENGINEERING SAFETY, EVERY DAY', title:'대한전기이엔지가 직접 진단하며,', accent:'내일의 안전을 설계합니다.', body:'안전진단과 안전관리대행부터 보호협조, 드론 열화상 진단까지.\n보이지 않는 위험을 읽고, 흔들림 없는 일상을 만듭니다.', label:'01 — SOLAR ENERGY' },
-    { image:'power-grid.jpg', kicker:'RELIABILITY STARTS WITH INSIGHT', title:'작은 신호를 놓치지 않는 기술,', accent:'멈추지 않는 현장을 위해.', body:'설비의 현재를 정확하게 이해하는 것.\n안전한 에너지 운영은 꼼꼼한 진단에서 시작됩니다.', label:'02 — POWER INFRASTRUCTURE' },
-    { image:'wind-energy.jpg', kicker:'A BETTER ENERGY FUTURE', title:'지속 가능한 에너지에,', accent:'지속 가능한 안전을.', body:'새로운 에너지의 가능성을 더 오래, 더 안정적으로.\n친환경 설비의 건강한 운영을 함께 고민합니다.', label:'03 — WIND ENERGY' }
+    { image:'hero-panel.jpg', kicker:'ENGINEERING SAFETY, EVERY DAY', title:'대한전기이엔지가 직접 진단하며,', accent:'내일의 안전을 설계합니다.', body:'안전진단과 안전관리대행부터 보호협조, 드론 열화상 진단까지.\n보이지 않는 위험을 읽고, 흔들림 없는 일상을 만듭니다.', label:'01 — SAFETY DIAGNOSIS' },
+    { image:'hero-lighting.jpg', kicker:'RELIABILITY STARTS WITH INSIGHT', title:'작은 신호를 놓치지 않는 기술,', accent:'멈추지 않는 현장을 위해.', body:'분전반부터 조명 하나까지, 설비의 현재를 정확하게.\n안전한 전기 사용은 꼼꼼한 점검에서 시작됩니다.', label:'02 — INSPECTION & REPAIR' },
+    { image:'hero-renovation.jpg', kicker:'BUILT RIGHT, WIRED SAFE', title:'오래 머무는 공간일수록,', accent:'전기는 처음부터 바르게.', body:'신축부터 리모델링까지 배선과 전기설비 공사를 맡습니다.\n점검에서 찾은 개선 사항도 직접 시공합니다.', label:'03 — ELECTRICAL CONSTRUCTION' }
   ],
   groups: [
     {id:'diagnosis',number:'01',name:'안전진단',en:'SAFETY DIAGNOSTICS',image:'power-grid.jpg',desc:'설비의 작은 변화에서 위험의 신호를 읽습니다. 현장 측정과 드론 열화상으로 보이지 않는 이상을 찾아냅니다.'},
