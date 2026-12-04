@@ -56,7 +56,7 @@
 .mobile-nav a:active{background:#eaf0e7;color:var(--green)}
 .menu-toggle span{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.desktop-nav a:hover{color:var(--green)}.desktop-nav a:hover:after{transform:none}.header-cta:hover{background:none;color:var(--green)}.header-cta:hover:before{clip-path:inset(0)}.footer-nav a:hover:after{transform:none}.text-link:hover span{transform:translate(3px,-3px)}.case-card:hover h3{color:var(--lime)}}
-@media(max-width:1150px){.hero-figure{display:none}.hero h1,.hero-description{max-width:900px}}
+@media(max-width:1150px){.hero{height:auto}.hero-content{height:auto;min-height:0;padding-top:110px;padding-bottom:0}.hero-figure{position:relative;right:auto;top:auto;transform:none;width:min(440px,84%);margin:8px auto 112px;touch-action:pan-y}.hero h1,.hero-description{max-width:900px}}
 /* Page banners: the site's own Unsplash photos (see ASSETS.md), washed out so the text stays readable. */
 .page-top{background:linear-gradient(90deg,#f6f7f3f5 0%,#f6f7f3e6 50%,#f6f7f3b8 100%),var(--banner,none) center/cover no-repeat}
 .banner-company{--banner:url(assets/power-grid.jpg)}
