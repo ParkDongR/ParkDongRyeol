@@ -63,3 +63,5 @@
 .banner-services{--banner:url(assets/solar-detail.jpg)}
 .banner-quote{--banner:url(assets/solar-hero.jpg)}
 .banner-projects{--banner:url(assets/wind-energy.jpg)}
+.branch-grid.has-map{grid-template-columns:minmax(280px,1fr) 2fr}.branch-card p:last-of-type{font-size:var(--text-xs);margin-top:15px}.map-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:34px}.branch-map{display:block;width:100%;min-height:380px;height:100%;border:0;background:var(--paper)}
+@media(max-width:760px){.branch-grid.has-map{grid-template-columns:1fr}.branch-map{min-height:300px}}
