@@ -112,9 +112,12 @@
     document.title=`${titles[route]||'페이지 안내'} | 대한전기이엔지 CONCEPT`;
     // #expertise는 홈 내부 이동이며, 실제 페이지 라우트와 구분합니다.
     if(!options.keepScroll){window.scrollTo({top:0,behavior:'instant'});if(options.focus)main.focus({preventScroll:true});}
-    if(route==='home')updateHero();
+    if(route==='home'){updateHero();scheduleHero();}
     animate();
   }
+  // Hero autoplay: every 6s, skipped while hovered or focused, off screen, in a hidden tab, or with reduced motion.
+  let heroTimer=0;
+  function scheduleHero(){clearTimeout(heroTimer);if(calm.matches||!$('#hero-photo'))return;heroTimer=setTimeout(()=>{const hero=$('.hero');if(hero&&!hero.matches(':hover, :focus-within')&&!document.hidden&&hero.getBoundingClientRect().bottom>0){state.hero=(state.hero+1)%SITE.hero.length;updateHero();}scheduleHero();},6000);}
   function updateHero(){const h=SITE.hero[state.hero];if(!$('#hero-photo'))return;$('#hero-photo').src='assets/'+h.image;$('#hero-photo').alt=h.label+' 예시 사진';$('#hero-kicker').textContent=h.kicker;$('#hero-title').textContent=h.title;$('#hero-accent').textContent=h.accent;$('#hero-description').textContent=h.body;$('#hero-label').textContent=h.label;$('#hero-number').textContent=String(state.hero+1).padStart(2,'0');$('#hero-progress').style.transform=`translateX(${state.hero*100}%)`;}
   function download(name,text){const blob=new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   let toastTimer;function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),4000);}
@@ -125,7 +128,7 @@
     const group=event.target.closest('[data-service-group]');if(group){state.serviceGroup=group.dataset.serviceGroup;render({keepScroll:true});$(`[data-service-group="${state.serviceGroup}"]`)?.focus({preventScroll:true});return;}
     const tab=event.target.closest('[data-target-index]');if(tab){selectTarget(tab);return;}
     const action=event.target.closest('[data-action]')?.dataset.action;
-    if(action==='hero-prev'||action==='hero-next'){state.hero=(state.hero+(action==='hero-next'?1:-1)+SITE.hero.length)%SITE.hero.length;updateHero();}
+    if(action==='hero-prev'||action==='hero-next'){state.hero=(state.hero+(action==='hero-next'?1:-1)+SITE.hero.length)%SITE.hero.length;updateHero();scheduleHero();}
     if(action==='close-dialog')$('#info-dialog').close();
     if(action==='privacy')showDialog('<h2>입력 정보와 개인정보 안내</h2><p>이 사이트는 기업 웹사이트 목업입니다. 문의 정보는 서버로 전송하거나 브라우저 저장소에 보관하지 않습니다.</p><p>‘문의 내용 저장’을 누르면 작성 내용을 내 기기의 텍스트 파일로 저장합니다. 페이지를 이동하면 입력한 내용이 사라집니다.</p><p>실제 서비스 운영 시에는 담당자 수신 경로, 개인정보 처리방침과 동의 절차를 별도로 연결해야 합니다.</p>');
     if(action==='credits')showDialog('<h2>이미지와 로고 출처</h2><p>사진은 분야의 이해를 돕기 위한 예시이며 실제 회사 시설·수행 현장이 아닙니다. 원본 링크와 라이선스는 제공한 ASSETS.md에도 정리했습니다.</p><ul><li>분전반 점검: Toolmash Expo / Unsplash</li><li>조명 작업: H&amp;CO / Unsplash</li><li>리모델링 현장: Brett Jordan / Unsplash</li><li>태양광: American Public Power Association / Unsplash</li><li>송전 설비: Lidong / Unsplash</li><li>풍력: Taha Sas / Unsplash</li><li>태양광 패턴: CHUTTERSNAP / Unsplash</li></ul><p><a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash 라이선스 보기 ↗</a></p><p>예시 대한전기이엔지 로고는 이 목업용으로 제작한 수정 가능한 SVG입니다.</p>');
